@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mari Nails - Agendamento Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #f1e9de;
+            --card-bg: #ffffff;
+            --primary-gold: #b68f59;
+            --dark-gold: #8c6834;
+            --light-gold: #dfc8a5;
+            --accent-soft: #f8f4ee;
+            --text-main: #3a322b;
+            --text-muted: #73675c;
+            --border-color: #e2d7c7;
+            --whatsapp-green: #25D366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 15px;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        /* Header / Logo Section */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-img {
+            width: 180px;
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 8px 25px rgba(182, 143, 89, 0.25);
+            border: 3px solid var(--primary-gold);
+            background-color: #f1e9de;
+            padding: 4px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.03);
+        }
+
+        .title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 700;
+            color: var(--dark-gold);
+            margin-top: 12px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .insta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--primary-gold);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background-color: rgba(182, 143, 89, 0.12);
+            transition: all 0.3s ease;
+        }
+
+        .insta-link:hover {
+            background-color: var(--primary-gold);
+            color: #fff;
+        }
+
+        /* Main Card Form */
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 28px 22px;
+            box-shadow: 0 12px 35px rgba(115, 103, 92, 0.12);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--dark-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-gold);
+            font-size: 16px;
+        }
+
+        input[type="text"], input[type="date"], select {
+            width: 100%;
+            padding: 13px 14px 13px 42px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 14px;
+            color: var(--text-main);
+            background-color: #fff;
+            outline: none;
+            transition: all 0.3s ease;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b68f59' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 16px;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 0 3px rgba(182, 143, 89, 0.18);
+        }
+
+        .info-box {
+            background-color: var(--accent-soft);
+            border-left: 3px solid var(--primary-gold);
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        /* Time slots grid */
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .time-btn {
+            padding: 10px 5px;
+            border: 1.5px solid var(--border-color);
+            background: var(--accent-soft);
+            color: var(--text-main);
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .time-btn:hover {
+            border-color: var(--primary-gold);
+            color: var(--dark-gold);
+        }
+
+        .time-btn.active {
+            background-color: var(--primary-gold);
+            color: #ffffff;
+            border-color: var(--primary-gold);
+            box-shadow: 0 4px 12px rgba(182, 143, 89, 0.3);
+        }
+
+        .no-slots-msg {
+            font-size: 13px;
+            color: #c0392b;
+            font-weight: 500;
+            padding: 10px;
+            background-color: #fdf2f2;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #25D366 0%, #1ebc57 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.25);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(37, 211, 102, 0.35);
+        }
+
+        .btn-submit i {
+            font-size: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .footer strong {
+            color: var(--dark-gold);
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <!-- Header -->
+    <div class="header">
+        <h1 class="title">Mari Nails</h1>
+        <p class="subtitle">Nail Designer</p>
+        <a href="https://instagram.com/nails_studiomari" target="_blank" class="insta-link">
+            <i class="fab fa-instagram"></i> @nails_studiomari
+        </a>
+    </div>
+
+    <!-- Formulário de Agendamento -->
+    <div class="card">
+        <form id="bookingForm">
+            <!-- Nome -->
+            <div class="form-group">
+                <label for="name">Seu Nome Completo</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="name" placeholder="Ex: Maria Silva" required>
+                </div>
+            </div>
+
+            <!-- Serviço -->
+            <div class="form-group">
+                <label for="service">Escolha o Serviço</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-gem"></i>
+                    <select id="service" required>
+                        <option value="" disabled selected>Selecione um procedimento...</option>
+                        <option value="Alongamento">Alongamento — R$ 170,00</option>
+                        <option value="Manutenção Alongamento">Manutenção Alongamento — R$ 110,00</option>
+                        <option value="Banho de Gel">Banho de Gel — R$ 130,00</option>
+                        <option value="Manutenção Banho de Gel">Manutenção Banho de Gel — R$ 100,00</option>
+                        <option value="Esmaltação em Gel + Cutilagem">Esmaltação em Gel + Cutilagem — R$ 60,00</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Data -->
+            <div class="form-group">
+                <label for="date">Data do Agendamento</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-calendar-alt"></i>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-clock"></i> <strong>Horários de atendimento:</strong><br>
+                    • Seg a Sex: Apenas às 18:30<br>
+                    • Sábados: Das 07:30 às 18:30<br>
+                    • Domingos: Fechado
+                </div>
+            </div>
+
+            <!-- Horários Disponíveis -->
+            <div class="form-group">
+                <label>Horários Disponíveis</label>
+                <div id="timeSlotsContainer" class="time-slots"></div>
+                <div id="noSlotsMsg" class="no-slots-msg"></div>
+            </div>
+
+            <!-- Botão Enviar -->
+            <button type="button" class="btn-submit" onclick="sendToWhatsApp()">
+                <i class="fab fa-whatsapp"></i> Confirmar via WhatsApp
+            </button>
+        </form>
+    </div>
+
+    <div class="footer">
+        <p>Mari Nails • Atendimento com Excelência</p>
+        <p>Dúvidas? Entre em contato: <strong>(11) 94553-8179</strong></p>
+    </div>
+</div>
+
+<script>
+    const dateInput = document.getElementById('date');
+    const timeSlotsContainer = document.getElementById('timeSlotsContainer');
+    const noSlotsMsg = document.getElementById('noSlotsMsg');
+    let selectedTime = null;
+
+    // Define data mínima como o dia de hoje
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+
+    dateInput.addEventListener('change', updateTimeSlots);
+
+    function updateTimeSlots() {
+        timeSlotsContainer.innerHTML = '';
+        selectedTime = null;
+
+        if (!dateInput.value) {
+            noSlotsMsg.style.display = 'block';
+            noSlotsMsg.innerHTML = '<i class="fas fa-exclamation-circle"></i> Escolha uma data para ver os horários.';
+            return;
+        }
+
+        const parts = dateInput.value.split('-');
+        const selectedDate = new Date(parts[0], parts[1] - 1, parts[2]);
+        const dayOfWeek = selectedDate.getDay(); // 0 = Domingo, 1-5 = Seg-Sex, 6 = Sábado
+
+        let slots = [];
+
+        if (dayOfWeek === 0) {
+            noSlotsMsg.style.display = 'block';
+            noSlotsMsg.innerHTML = '<i class="fas fa-ban"></i> Não atendemos aos domingos. Escolha outra data!';
+            return;
+        } else if (dayOfWeek >= 1 && dayOfWeek <= 5) {
+            slots = ['18:30'];
+        } else if (dayOfWeek === 6) {
+            slots = ['07:30', '09:00', '10:30', '12:00', '13:30', '15:00', '16:30', '18:30'];
+        }
+
+        noSlotsMsg.style.display = 'none';
+
+        slots.forEach(time => {
+            const btn = document.createElement('div');
+            btn.className = 'time-btn';
+            btn.innerText = time;
+            btn.onclick = () => {
+                document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedTime = time;
+            };
+            timeSlotsContainer.appendChild(btn);
+        });
+    }
+
+    updateTimeSlots();
+
+    function sendToWhatsApp() {
+        const phone = "5511945538179";
+
+        const name = document.getElementById('name').value.trim();
+        const service = document.getElementById('service').value;
+        const date = document.getElementById('date').value;
+
+        if (!name) {
+            alert("Por favor, preencha o seu nome.");
+            return;
+        }
+
+        if (!service) {
+            alert("Por favor, escolha um serviço.");
+            return;
+        }
+
+        if (!date) {
+            alert("Por favor, selecione uma data.");
+            return;
+        }
+
+        if (!selectedTime) {
+            alert("Por favor, selecione um horário disponível.");
+            return;
+        }
+
+        const dateFormatted = date.split('-').reverse().join('/');
+
+        const message = `Olá, Mari! Gostaria de agendar um horário:\n\n` +
+                        `✨ *Nome:* ${name}\n` +
+                        `💅 *Serviço:* ${service}\n` +
+                        `📅 *Data:* ${dateFormatted}\n` +
+                        `⏰ *Horário:* ${selectedTime}\n\n` +
+                        `Aguardo a confirmação! 💕`;
+
+        const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+        window.open(whatsappUrl, '_blank');
+    }
+</script>
+
+</body>
+</html>
